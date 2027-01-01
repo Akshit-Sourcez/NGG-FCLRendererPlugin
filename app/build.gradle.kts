@@ -29,18 +29,16 @@ externalNativeBuild {
         }
         manifestPlaceholders["des"] = "Krypton Wrapper (OpenGL 3.3+)"
         manifestPlaceholders["renderer"] = "NGGL4ES:libng_gl4es.so:libng_egl.so"
-        manifestPlaceholders["boatEnv"] = mutableMapOf<String, String>().apply {
-            put("LIBGL_USE_MC_COLOR", "1")
-            put("LIBGL_GL", "33")
-            put("LIBGL_ES", "3")
-            put("LIBGL_NOERROR", "1")
-            put("LIBGL_SRGB", "0")
-            put("LIBGL_BATCH", "1")
-            put("LIBGL_VAO", "1")
-            put("LIBGL_SILENTSTUB", "1")
-            put("LIBGL_SKIPTEXCOPIES", "1")
-            put("LIBGL_AUTOMIPMAP", "0")
-        }.run {
+             manifestPlaceholders["boatEnv"] = mutableMapOf<String, String>().apply {
+         put("LIBGL_USE_MC_COLOR", "1")
+         put("LIBGL_GL", "33")
+         put("LIBGL_ES", "3")
+         put("LIBGL_NOERROR", "1")
+         put("LIBGL_SRGB", "0")
+         put("LIBGL_VAO", "1")
+         put("LIBGL_SILENTSTUB", "1")
+         put("LIBGL_AUTOMIPMAP", "0")
+     }.run {
             var env = ""
             forEach { (key, value) ->
                 env += "$key=$value:"
