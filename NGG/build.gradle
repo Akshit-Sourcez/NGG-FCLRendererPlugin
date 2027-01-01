@@ -9,9 +9,11 @@ android {
         minSdk 21
         targetSdk 35
 
-        externalNativeBuild {
+                externalNativeBuild {
             cmake {
-                cppFlags ""
+                arguments "-DCMAKE_BUILD_TYPE=Release"
+                cFlags "-O3 -march=armv8.2-a -mtune=cortex-a78 -ffast-math -fomit-frame-pointer"
+                cppFlags "-O3 -march=armv8.2-a -mtune=cortex-a78 -ffast-math -fomit-frame-pointer"
             }
         }
 
