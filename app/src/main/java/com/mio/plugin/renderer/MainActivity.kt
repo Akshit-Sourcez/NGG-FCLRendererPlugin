@@ -119,13 +119,13 @@ class MainActivity : Activity() {
         }
 
         val settingText1 = MaterialTextView(this).apply {
-            text = "禁用 ANGLE"
+            text = ""Disable ANGLE"
             setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyLarge)
             gravity = Gravity.CENTER
         }
 
         val settingText2 = MaterialTextView(this).apply {
-            text = "启用 ANGLE"
+            text = "Disable ANGLE"
             paintFlags = paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
             setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyLarge)
             gravity = Gravity.CENTER
@@ -147,7 +147,7 @@ class MainActivity : Activity() {
         horizontalInnerLayout.addView(settingText2.apply { setPadding(8.dpToPx(),0,0,0) })
 
         val angleDisabledHint = MaterialTextView(this).apply {
-            text = "ANGLE 在当前版本被禁用，后续可能修复 (x7)"
+            text = "ANGLE is disabled in this version"
             setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodySmall)
             setTextColor(MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurfaceVariant, Color.GRAY))
             gravity = Gravity.CENTER
@@ -170,7 +170,7 @@ class MainActivity : Activity() {
         }
 
         val goToWebsiteButton = MaterialButton(this).apply {
-            text = "跳转至官网"
+            text = "Visit Official Website"
             setOnClickListener {
                 val intent = Intent(Intent.ACTION_VIEW, Uri.parse(websiteUrl))
                 startActivity(intent)
@@ -183,11 +183,11 @@ class MainActivity : Activity() {
         }
 
         val shareLogButton = MaterialButton(this).apply {
-            text = "分享日志文件"
+            text = "Share Log File"
             setOnClickListener {
                 val logFile = File(NGGConfigEditor.LOG_FILE_PATH)
                 if (!logFile.exists()) {
-                    Toast.makeText(context, "日志文件不存在！", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, "Log file does not exist!", Toast.LENGTH_SHORT).show()
                 } else {
                     try {
                         val fileUri = FileProvider.getUriForFile(
@@ -200,10 +200,10 @@ class MainActivity : Activity() {
                             putExtra(Intent.EXTRA_STREAM, fileUri)
                             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                         }
-                        startActivity(Intent.createChooser(shareIntent, "分享日志文件"))
+                        startActivity(Intent.createChooser(shareIntent, "Share Log File"))
                     } catch (e: Exception) {
                         e.printStackTrace()
-                        Toast.makeText(context, "分享日志文件失败！", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context,"Failed to share log file!", Toast.LENGTH_SHORT).show()
                     }
                 }
             }
@@ -215,16 +215,16 @@ class MainActivity : Activity() {
         }
 
         val showReadmeButton = MaterialButton(this).apply {
-            text = "查看 README.md"
+            text = "View README.md"
             setOnClickListener {
                 if (markdownViewAnimFinished) {
                     markdownViewAnimFinished = false
                     isMarkdownVisible = !isMarkdownVisible
                     if (isMarkdownVisible) {
-                        text = "隐藏 README.md"
+                        text = "Hide README.md"
                         fetchMarkdown(layout)
                     } else {
-                        text = "查看 README.md"
+                        text = "View README.md"
                         markdownView?.let { hideMarkdownWithAnimation(it, layout) }
                     }
                 }
@@ -271,19 +271,19 @@ class MainActivity : Activity() {
                 hasAllFilesPermission = true
             } else {
                 MaterialAlertDialogBuilder(this)
-                    .setTitle("权限请求")
-                    .setMessage("程序需要获取访问所有文件权限才能正常使用 Krypton Wrapper 设置功能。是否授予？")
-                    .setPositiveButton("是") { _: DialogInterface?, _: Int ->
+                    .setTitle("Permission Required")
+                    .setMessage("All Files Access permission is required for Krypton Wrapper settings to work properly. Grant permission?")
+                    .setPositiveButton("yes") { _: DialogInterface?, _: Int ->
                         val intent = Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION)
                         intent.data = Uri.parse("package:" + this.packageName)
                         startActivityForResult(intent, REQUEST_CODE)
                         isNoticedAllFilesPermissionMissing = false
                     }
-                    .setNegativeButton("否") { _: DialogInterface?, _: Int ->
+                    .setNegativeButton("no") { _: DialogInterface?, _: Int ->
                         isNoticedAllFilesPermissionMissing = true
                         Toast.makeText(
                             this,
-                            "拒绝授权将导致设置功能无法正常工作",
+                            "Denying permission will prevent settings from working properly",
                             Toast.LENGTH_SHORT
                         ).show()
                     }
@@ -312,7 +312,7 @@ class MainActivity : Activity() {
             ) {
                 hasAllFilesPermission = true
             } else {
-                Toast.makeText(this, "拒绝授权将导致设置功能无法正常工作", Toast.LENGTH_SHORT)
+                Toast.makeText(this, "Denying permission will prevent settings from working properly", Toast.LENGTH_SHORT)
                     .show()
                 hasAllFilesPermission = false
             }
@@ -330,13 +330,13 @@ class MainActivity : Activity() {
     private fun checkVulkanSupportability(context: Context) {
         if (!isVulkanSupported(context)) {
             AlertDialog.Builder(context)
-                .setTitle("警告")
-                .setMessage("检测到设备不支持 Vulkan! 这意味着此设备无法使用带有 ANGLE 的 Krypton Wrapper!\n\n您应当前往官网，下载\"NO-ANGLE\"版本。")
-                .setPositiveButton("前往官网") { _: DialogInterface?, _: Int ->
+                .setTitle("Warning")
+                .setMessage("Vulkan is not supported on this device. Krypton Wrapper with ANGLE cannot run here.\n\nPlease download the \"NO-ANGLE\" version from the official website.")
+                .setPositiveButton("Go to Website") { _: DialogInterface?, _: Int ->
                     val intent = Intent(Intent.ACTION_VIEW, Uri.parse(websiteUrl))
                     startActivity(intent)
                 }
-                .setNegativeButton("继续使用此版本") { _: DialogInterface?, _: Int ->  }
+                .setNegativeButton("Continue Anyway") { _: DialogInterface?, _: Int ->  }
                 .setOnKeyListener { _, keyCode, _ ->
                     keyCode == KeyEvent.KEYCODE_BACK
                 }
