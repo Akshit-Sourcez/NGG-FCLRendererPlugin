@@ -12,16 +12,23 @@ android {
     buildFeatures {
         buildConfig = true
     }
-
+    ndkVersion = "27.3.13750724"
+externalNativeBuild {
+    cmake {
+        path = file("src/main/cpp/CMakeLists.txt")
+    }
+}
     defaultConfig {
         applicationId = "com.bzlzhh.plugin.ngg"
         minSdk = 26
         targetSdk = 34
         versionCode = 46
         versionName = "Release 0.4.6-mc26.4"
-
+        ndk {
+    abiFilters += "arm64-v8a"
+        }
         manifestPlaceholders["des"] = "Krypton Wrapper (OpenGL 3.3+)"
-        manifestPlaceholders["renderer"] = "NGGL4ES:libng_gl4es.so:libEGL.so"
+        manifestPlaceholders["renderer"] = "NGGL4ES:libng_gl4es.so:libng_egl.so"
         manifestPlaceholders["boatEnv"] = mutableMapOf<String, String>().apply {
             put("LIBGL_USE_MC_COLOR", "1")
             put("LIBGL_GL", "33")
