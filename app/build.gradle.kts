@@ -17,14 +17,14 @@ android {
         applicationId = "com.bzlzhh.plugin.ngg"
         minSdk = 26
         targetSdk = 34
-        versionCode = 45
-        versionName = "Release 0.4.5"
+        versionCode = 46
+        versionName = "Release 0.4.6-mc26.4"
 
-        manifestPlaceholders["des"] = "Krypton Wrapper (OpenGL 3.1+)"
+        manifestPlaceholders["des"] = "Krypton Wrapper (OpenGL 3.3+)"
         manifestPlaceholders["renderer"] = "NGGL4ES:libng_gl4es.so:libEGL.so"
         manifestPlaceholders["boatEnv"] = mutableMapOf<String, String>().apply {
             put("LIBGL_USE_MC_COLOR", "1")
-            put("LIBGL_GL", "31")
+            put("LIBGL_GL", "33")
             put("LIBGL_ES", "3")
             put("LIBGL_NORMALIZE", "1")
             put("LIBGL_NOERROR", "1")
