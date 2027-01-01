@@ -119,13 +119,13 @@ class MainActivity : Activity() {
         }
 
         val settingText1 = MaterialTextView(this).apply {
-            text = ""Disable ANGLE"
+            text = "Disable ANGLE"
             setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyLarge)
             gravity = Gravity.CENTER
         }
 
         val settingText2 = MaterialTextView(this).apply {
-            text = "Disable ANGLE"
+            text = "Enable ANGLE"
             paintFlags = paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
             setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyLarge)
             gravity = Gravity.CENTER
